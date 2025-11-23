@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>B2 For & Against Essay Tutor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #1f2933;
+      padding: 20px;
+    }
+
+    .app-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      padding: 24px 24px 32px;
+    }
+
+    header {
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: 1.7rem;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #6b7280;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e0ebff;
+      color: #1d4ed8;
+      margin-top: 8px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    section {
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .instructions-list {
+      margin-left: 18px;
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    .instructions-list li {
+      margin-bottom: 4px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px #2563eb33;
+    }
+
+    select {
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid #cbd5f5;
+      font-size: 0.85rem;
+      background: #eff6ff;
+    }
+
+    .essay-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #4b5563;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .word-count {
+      font-weight: 600;
+    }
+
+    .word-count.too-short {
+      color: #b91c1c;
+    }
+
+    .word-count.too-long {
+      color: #b45309;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    #assessBtn {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    #clearBtn {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    #savePdfBtn {
+      background: #f97316;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    #saveDocBtn {
+      background: #22c55e;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    #gClassroomBtn {
+      background: #10b981;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    #randomTaskBtn {
+      background: #6366f1;
+      color: #ffffff;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 14px;
+    }
+
+    .overall-card {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+
+    .overall-score {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .overall-grade {
+      font-weight: 600;
+      color: #1e3a8a;
+      margin-top: 4px;
+    }
+
+    .overall-summary {
+      font-size: 0.9rem;
+      color: #374151;
+      margin-top: 8px;
+    }
+
+    .criteria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .criterion-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      font-size: 0.85rem;
+    }
+
+    .criterion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .criterion-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .criterion-score {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .criterion-label {
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      margin-left: 6px;
+    }
+
+    .summary-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .summary-box {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .summary-box.strengths {
+      background: #ecfdf3;
+      border: 1px solid #bbf7d0;
+    }
+
+    .summary-box.weaknesses {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+
+    .summary-box h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-box ul {
+      margin-left: 16px;
+    }
+
+    .next-steps {
+      margin-top: 10px;
+      background: #eff6ff;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .next-steps h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .tips-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .tips-card ul {
+      margin-left: 16px;
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+
+    .small-muted {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 6px;
+    }
+
+    .error-message {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #b91c1c;
+    }
+
+    .task-box {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #374151;
+      background: #eef2ff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      border: 1px solid #c7d2fe;
+    }
+
+    .task-box strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print-friendly: focus on essay and feedback */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .app-container {
+        box-shadow: none;
+        border-radius: 0;
+      }
+      #savePdfBtn,
+      #saveDocBtn,
+      #gClassroomBtn,
+      #assessBtn,
+      #clearBtn,
+      #randomTaskBtn,
+      #taskSelector {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>B2 For &amp; Against Essay Tutor</h1>
+      <p>Virtual tutor for Cambridge B2 Writing – Essay (for and against)</p>
+      <span class="badge">Student &amp; teacher friendly · Offline · Exam-focused</span>
+    </header>
+
+    <section id="instructions-section">
+      <div class="card">
+        <h2>How does a for-and-against essay work?</h2>
+        <ul class="instructions-list">
+          <li>A for-and-against essay presents arguments <strong>on both sides</strong> of a question or issue.</li>
+          <li>Typical structure: <strong>introduction</strong>, 2–3 <strong>body paragraphs</strong> with arguments for/against, and a <strong>conclusion</strong> with your opinion.</li>
+          <li>For the Cambridge B2 exam you should write about <strong>140–190 words</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="task-section">
+      <h2>Choose a writing task</h2>
+      <div class="card">
+        <label for="taskSelector">Select a B2 essay task</label>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <select id="taskSelector">
+            <option value="">-- Select a writing task --</option>
+          </select>
+          <button id="randomTaskBtn" type="button">🎲 Random task</button>
+        </div>
+        <div class="task-box" id="taskBox">
+          <strong>Current task:</strong>
+          <span id="taskPrompt">Select or generate a task to see the question here.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="essay-section">
+      <h2>Your essay</h2>
+      <div class="card">
+        <label for="essayInput">Paste or type your essay here:</label>
+        <textarea id="essayInput" placeholder="Write your for-and-against essay here..."></textarea>
+
+        <div class="essay-meta">
+          <div class="word-count" id="wordCount">Words: 0</div>
+          <div class="hint" id="lengthHint">Aim for about 140–190 words.</div>
+        </div>
+
+        <div class="controls">
+          <button id="assessBtn" type="button">🧠 Assess my essay</button>
+          <button id="clearBtn" type="button">🧹 Clear essay</button>
+          <button id="savePdfBtn" type="button">💾 Save / print as PDF</button>
+          <button id="saveDocBtn" type="button">📄 Export to Word (.doc)</button>
+          <button id="gClassroomBtn" type="button">📤 Google Classroom help</button>
+        </div>
+
+        <div class="error-message" id="errorMessage" style="display:none;"></div>
+      </div>
+    </section>
+
+    <section id="results-section">
+      <h2>Results</h2>
+      <div class="results-grid">
+        <div class="card overall-card">
+          <h3>Overall performance</h3>
+          <div class="overall-score" id="overallScore">–</div>
+          <div class="overall-grade" id="overallGrade"></div>
+          <div class="overall-summary" id="overallSummary">
+            Write your essay and click "Assess my essay" to see your feedback.
+          </div>
+          <p class="small-muted">
+            Automated feedback is an approximation designed for practice and does not replace official Cambridge examiner marking.
+          </p>
+        </div>
+
+        <div>
+          <div class="criteria-grid" id="criteriaGrid">
+            <!-- Criterion cards injected here -->
+          </div>
+
+          <div class="summary-boxes">
+            <div class="summary-box strengths">
+              <h3>✓ Strengths</h3>
+              <ul id="strengthsList"></ul>
+            </div>
+            <div class="summary-box weaknesses">
+              <h3>⚠ Areas to improve</h3>
+              <ul id="weaknessesList"></ul>
+            </div>
+          </div>
+
+          <div class="next-steps">
+            <h3>Next steps</h3>
+            <ul id="nextStepsList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips-section">
+      <h2>Tips &amp; phrase bank</h2>
+      <div class="tips-grid">
+        <div class="card tips-card">
+          <h3>Checklist for a good essay</h3>
+          <ul>
+            <li>Clear introduction that presents the topic.</li>
+            <li>At least one paragraph <strong>for</strong> and one <strong>against</strong>.</li>
+            <li>Use linking expressions (on the one hand, however, in conclusion...).</li>
+            <li>Write in a semi-formal style (avoid very informal language).</li>
+            <li>End with a conclusion that gives your opinion.</li>
+          </ul>
+        </div>
+        <div class="card tips-card">
+          <h3>Useful expressions – for</h3>
+          <ul>
+            <li>On the one hand, ...</li>
+            <li>One advantage of ... is that ...</li>
+            <li>Supporters of this idea claim that ...</li>
+            <li>It is often said that ...</li>
+          </ul>
+        </div>
+        <div class="card tips-card">
+          <h3>Useful expressions – against &amp; conclusion</h3>
+          <ul>
+            <li>On the other hand, ...</li>
+            <li>However, there are also disadvantages.</li>
+            <li>Opponents argue that ...</li>
+            <li>In spite of these benefits, ...</li>
+            <li>In conclusion, ... / To sum up, ...</li>
+            <li>All things considered, I believe that ...</li>
+            <li>Although there are arguments on both sides, I personally think that ...</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const essayInput = document.getElementById('essayInput');
+    const wordCountEl = document.getElementById('wordCount');
+    const lengthHintEl = document.getElementById('lengthHint');
+    const assessBtn = document.getElementById('assessBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const errorMessageEl = document.getElementById('errorMessage');
+
+    const overallScoreEl = document.getElementById('overallScore');
+    const overallGradeEl = document.getElementById('overallGrade');
+    const overallSummaryEl = document.getElementById('overallSummary');
+    const criteriaGridEl = document.getElementById('criteriaGrid');
+    const strengthsListEl = document.getElementById('strengthsList');
+    const weaknessesListEl = document.getElementById('weaknessesList');
+    const nextStepsListEl = document.getElementById('nextStepsList');
+
+    const taskSelector = document.getElementById('taskSelector');
+    const randomTaskBtn = document.getElementById('randomTaskBtn');
+    const taskPromptEl = document.getElementById('taskPrompt');
+
+    const savePdfBtn = document.getElementById('savePdfBtn');
+    const saveDocBtn = document.getElementById('saveDocBtn');
+    const gClassroomBtn = document.getElementById('gClassroomBtn');
+
+    // Task database
+    const taskBank = [
+      {
+        id: 'public_transport',
+        label: 'Public transport & pollution',
+        text: 'Some people believe that public transport should be free to reduce pollution. Write an essay discussing arguments for and against making public transport free.'
+      },
+      {
+        id: 'remote_work',
+        label: 'Remote work – advantages & disadvantages',
+        text: 'Nowadays, more and more people work from home. Write an essay discussing the advantages and disadvantages of working from home.'
+      },
+      {
+        id: 'mobile_phones_school',
+        label: 'Mobile phones in schools',
+        text: 'Some people think schools should ban mobile phones completely. Write an essay discussing both sides of the argument and say whether you agree or disagree.'
+      },
+      {
+        id: 'travel_vs_study',
+        label: 'Travelling abroad vs continuing studies',
+        text: 'Many young people prefer to travel abroad instead of continuing their studies. Write an essay discussing to what extent you agree or disagree with this idea.'
+      },
+      {
+        id: 'social_media',
+        label: 'Social media – harm or benefit?',
+        text: 'Some argue that social media does more harm than good. Write an essay discussing both sides of the argument.'
+      },
+      {
+        id: 'space_vs_earth',
+        label: 'Space exploration vs Earth problems',
+        text: 'Do you think governments should invest more money in space exploration or in solving problems on Earth? Write an essay discussing arguments for and against investing in space exploration.'
+      }
+    ];
+
+    let currentTaskText = '';
+
+    function populateTaskSelector() {
+      taskBank.forEach(task => {
+        const opt = document.createElement('option');
+        opt.value = task.id;
+        opt.textContent = task.label;
+        taskSelector.appendChild(opt);
+      });
+    }
+
+    function setTaskById(id) {
+      const task = taskBank.find(t => t.id === id);
+      if (!task) return;
+      currentTaskText = task.text;
+      taskPromptEl.textContent = task.text;
+    }
+
+    taskSelector.addEventListener('change', () => {
+      const id = taskSelector.value;
+      if (!id) {
+        currentTaskText = '';
+        taskPromptEl.textContent = 'Select or generate a task to see the question here.';
+      } else {
+        setTaskById(id);
+      }
+    });
+
+    randomTaskBtn.addEventListener('click', () => {
+      const randomIndex = Math.floor(Math.random() * taskBank.length);
+      const task = taskBank[randomIndex];
+      currentTaskText = task.text;
+      taskPromptEl.textContent = task.text;
+      taskSelector.value = task.id;
+    });
+
+    function countWords(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\s+/).length;
+    }
+
+    function updateWordCount() {
+      const text = essayInput.value;
+      const words = countWords(text);
+      wordCountEl.textContent = `Words: ${words}`;
+      wordCountEl.classList.remove('too-short', 'too-long');
+
+      if (words === 0) {
+        lengthHintEl.textContent = 'Aim for about 140–190 words.';
+      } else if (words < 140) {
+        wordCountEl.classList.add('too-short');
+        lengthHintEl.textContent = 'Too short for a Cambridge B2 essay. Try to develop your ideas more.';
+      } else if (words > 200) {
+        wordCountEl.classList.add('too-long');
+        lengthHintEl.textContent = 'This may be too long. Try to stay near 140–190 words.';
+      } else {
+        lengthHintEl.textContent = 'Good length. Now check your ideas, organisation and language.';
+      }
+    }
+
+    essayInput.addEventListener('input', updateWordCount);
+
+    function bandLabel(score) {
+      if (score >= 4.5) return 'Strong';
+      if (score >= 3.5) return 'Good';
+      if (score >= 2.5) return 'Borderline';
+      if (score >= 1.5) return 'Weak';
+      return 'Very weak';
+    }
+
+    function clamp(x) {
+      return Math.max(0, Math.min(5, x));
+    }
+
+    function analyseEssay(text) {
+      const words = countWords(text);
+      const lower = text.toLowerCase();
+
+      // heuristics
+      let contentScore = 3;
+      if (words >= 140 && words <= 200) contentScore += 1;
+      if (words < 120 || words > 220) contentScore -= 1;
+
+      const hasIntro = /(in today's society|nowadays|these days|people often|it is often said|in our modern world)/.test(lower);
+      const hasConclusion = /(in conclusion|to sum up|all things considered|in summary|to conclude)/.test(lower);
+      const hasFor = /(on the one hand|one advantage|supporters of this idea|it is often said)/.test(lower);
+      const hasAgainst = /(on the other hand|however, there are also disadvantages|opponents argue|in spite of these benefits)/.test(lower);
+
+      if (hasFor && hasAgainst) contentScore += 0.5;
+      if (hasIntro && hasConclusion) contentScore += 0.5;
+
+      let commScore = 3;
+      if (/(i think|i believe|in my opinion)/.test(lower)) commScore += 0.2;
+      if (hasFor && hasAgainst) commScore += 0.3;
+      if (/(gonna|wanna|cool|awesome|mate|lol)/.test(lower)) commScore -= 0.5;
+
+      let orgScore = 3;
+      const paragraphs = text.split(/\n{2,}/).filter(p => p.trim().length > 0);
+      const paragraphCount = paragraphs.length;
+      if (paragraphCount >= 3) orgScore += 0.5;
+      if (paragraphCount >= 4) orgScore += 0.3;
+      const linkerMatches = (lower.match(/however|moreover|therefore|on the one hand|on the other hand|in conclusion|to sum up|firstly|secondly|finally/g) || []).length;
+      if (linkerMatches >= 4) orgScore += 0.5;
+
+      let languageScore = 3;
+      const advancedWords = [
+        'advantage',
+        'disadvantage',
+        'beneficial',
+        'harmful',
+        'consequence',
+        'issue',
+        'impact',
+        'significant',
+        'whereas',
+        'although',
+        'despite',
+        'nevertheless'
+      ];
+      let advancedCount = 0;
+      advancedWords.forEach(w => {
+        if (lower.includes(w)) advancedCount++;
+      });
+      if (advancedCount >= 4) languageScore += 0.5;
+      if (advancedCount >= 7) languageScore += 0.5;
+
+      const sentenceCount = (text.match(/\./g) || []).length;
+      const commas = (text.match(/,/g) || []).length;
+      if (sentenceCount > 0 && commas / sentenceCount < 0.3) {
+        languageScore -= 0.3; // possibly very simple sentences
+      }
+
+      contentScore = clamp(contentScore);
+      commScore = clamp(commScore);
+      orgScore = clamp(orgScore);
+      languageScore = clamp(languageScore);
+
+      const overallScoreNum = (contentScore + commScore + orgScore + languageScore) / 4;
+      const overallScore = overallScoreNum.toFixed(1);
+
+      let grade;
+      if (overallScoreNum >= 4.5) grade = 'Strong B2';
+      else if (overallScoreNum >= 3.5) grade = 'Secure B2';
+      else if (overallScoreNum >= 2.5) grade = 'Borderline B2';
+      else grade = 'Below B2';
+
+      const criteria = [
+        {
+          name: 'Content',
+          score: contentScore,
+          description: 'How well you answered the task and included relevant ideas.'
+        },
+        {
+          name: 'Communicative Achievement',
+          score: commScore,
+          description: 'How appropriately you used style and tone to achieve the communicative purpose.'
+        },
+        {
+          name: 'Organisation',
+          score: orgScore,
+          description: 'How clearly your text is structured and how cohesive it is.'
+        },
+        {
+          name: 'Language',
+          score: languageScore,
+          description: 'The range and accuracy of your grammar and vocabulary.'
+        }
+      ];
+
+      const strengths = [];
+      const weaknesses = [];
+      const nextSteps = [];
+
+      // Strengths (Cambridge-style)
+      if (contentScore >= 4) {
+        strengths.push('The task is generally addressed appropriately and relevant ideas are present.');
+      }
+      if (hasFor && hasAgainst) {
+        strengths.push('There is clear evidence of consideration of both sides of the issue.');
+      }
+      if (commScore >= 4) {
+        strengths.push('Register is generally appropriate for the communicative task and the purpose is mostly achieved.');
+      }
+      if (orgScore >= 4) {
+        strengths.push('Ideas are organised coherently and cohesive devices are generally well used.');
+      }
+      if (languageScore >= 4) {
+        strengths.push('Shows an adequate range of vocabulary and structures with occasional inaccuracies that rarely impede communication.');
+      }
+
+      // Weaknesses (Cambridge-style)
+      if (contentScore < 3) {
+        weaknesses.push('Some key content points are insufficiently developed or omitted to fully meet task requirements.');
+      }
+      if (!hasFor || !hasAgainst) {
+        weaknesses.push('A more balanced treatment of opposing viewpoints is needed to fully satisfy the task.');
+      }
+      if (!hasConclusion) {
+        weaknesses.push('The conclusion could more clearly summarise key points before expressing an overall opinion.');
+      }
+      if (commScore < 3) {
+        weaknesses.push('Register is occasionally inappropriate for the communicative task or not consistently maintained.');
+      }
+      if (orgScore < 3) {
+        weaknesses.push('Cohesion could be improved by clearer paragraphing and more varied use of linking devices.');
+      }
+      if (languageScore < 3) {
+        weaknesses.push('Limited range of vocabulary and structures restricts flexibility and clarity of expression.');
+      }
+
+      // Next steps (Cambridge-style)
+      if (words < 140) {
+        nextSteps.push('Further develop ideas to meet the expected word range and support arguments effectively.');
+      }
+      if (words > 200) {
+        nextSteps.push('Eliminate less relevant content to maintain conciseness in line with Cambridge standards.');
+      }
+      if (!hasIntro) {
+        nextSteps.push('Ensure the introduction clearly establishes the context and introduces the issue appropriately.');
+      }
+      if (!hasConclusion) {
+        nextSteps.push('Conclude by summarising both viewpoints before presenting a well-supported personal opinion.');
+      }
+      if (!hasFor || !hasAgainst) {
+        nextSteps.push('Include a more balanced treatment of opposing views to fully satisfy the task.');
+      }
+      if (languageScore < 4) {
+        nextSteps.push('Revise one paragraph to improve coherence and use more precise and varied lexis and structures.');
+      }
+      if (nextSteps.length === 0) {
+        nextSteps.push('To improve further, focus on refining your cohesion and extending your range of vocabulary and complex structures while maintaining accuracy.');
+      }
+
+      const summary = `Overall, your response demonstrates a level consistent with ${grade}. The communicative purpose is generally achieved; however, there is room for improvement to fully meet the expectations of the Cambridge B2 assessment. Focus on extending your arguments, ensuring balance between opposing viewpoints, and refining your use of language with greater precision.`;
+
+      return {
+        overallScore,
+        grade,
+        summary,
+        criteria,
+        strengths,
+        weaknesses,
+        nextSteps
+      };
+    }
+
+    function renderResults(result) {
+      overallScoreEl.textContent = result.overallScore;
+      overallGradeEl.textContent = result.grade;
+      overallSummaryEl.textContent = result.summary;
+
+      criteriaGridEl.innerHTML = '';
+      result.criteria.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'criterion-card';
+        card.innerHTML = `
+          <div class="criterion-header">
+            <div class="criterion-name">${c.name}</div>
+            <div>
+              <span class="criterion-score">${c.score.toFixed(1)}/5</span>
+              <span class="criterion-label">${bandLabel(c.score)}</span>
+            </div>
+          </div>
+          <div>${c.description}</div>
+        `;
+        criteriaGridEl.appendChild(card);
+      });
+
+      strengthsListEl.innerHTML = '';
+      result.strengths.forEach(s => {
+        const li = document.createElement('li');
+        li.textContent = s;
+        strengthsListEl.appendChild(li);
+      });
+
+      weaknessesListEl.innerHTML = '';
+      result.weaknesses.forEach(w => {
+        const li = document.createElement('li');
+        li.textContent = w;
+        weaknessesListEl.appendChild(li);
+      });
+
+      nextStepsListEl.innerHTML = '';
+      result.nextSteps.forEach(n => {
+        const li = document.createElement('li');
+        li.textContent = n;
+        nextStepsListEl.appendChild(li);
+      });
+    }
+
+    assessBtn.addEventListener('click', () => {
+      const text = essayInput.value.trim();
+      errorMessageEl.style.display = 'none';
+
+      if (!text) {
+        errorMessageEl.textContent = 'Please write or paste your essay before asking for assessment.';
+        errorMessageEl.style.display = 'block';
+        return;
+      }
+
+      const words = countWords(text);
+      if (words < 50) {
+        errorMessageEl.textContent = 'Your text is too short to assess properly. Please develop your ideas more.';
+        errorMessageEl.style.display = 'block';
+        return;
+      }
+
+      const result = analyseEssay(text);
+      renderResults(result);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      essayInput.value = '';
+      updateWordCount();
+      errorMessageEl.style.display = 'none';
+      overallScoreEl.textContent = '–';
+      overallGradeEl.textContent = '';
+      overallSummaryEl.textContent = 'Write your essay and click "Assess my essay" to see your feedback.';
+      criteriaGridEl.innerHTML = '';
+      strengthsListEl.innerHTML = '';
+      weaknessesListEl.innerHTML = '';
+      nextStepsListEl.innerHTML = '';
+    });
+
+    // Export / Save buttons
+    savePdfBtn.addEventListener('click', () => {
+      const text = essayInput.value.trim();
+      if (!text) {
+        alert('Please write or paste your essay before saving or printing.');
+        return;
+      }
+      alert('Your browser will open the print dialogue. Choose "Save as PDF" as the destination to export your essay.');
+      window.print();
+    });
+
+    saveDocBtn.addEventListener('click', () => {
+      const text = essayInput.value.trim();
+      if (!text) {
+        alert('Please write or paste your essay before exporting to Word.');
+        return;
+      }
+      const header = 'B2 For & Against Essay\n\n';
+      const taskPart = currentTaskText ? `Task:\n${currentTaskText}\n\n` : '';
+      const body = `Essay:\n${text}\n`;
+      const content = header + taskPart + body;
+
+      const blob = new Blob([content], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'b2_essay_tutor_essay.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    gClassroomBtn.addEventListener('click', () => {
+      alert('To upload your work to Google Classroom:\n\n1. Use "Export to Word (.doc)" or "Save / print as PDF".\n2. Save the file on your device.\n3. Open Google Classroom and attach the file to your assignment.\n\nDirect Classroom upload requires school Google accounts and cannot be handled by this offline page.');
+    });
+
+    // Initialise
+    populateTaskSelector();
+    updateWordCount();
+  </script>
+</body>
+</html>
